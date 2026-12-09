@@ -5,8 +5,9 @@
   "description": "FindMate AI - Intelligent Lost & Found Platform",
   "scripts": {
     "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "postinstall": "npm --prefix client install --include=dev --no-audit --no-fund && npm --prefix server install --no-audit --no-fund",
     "dev": "concurrently -n API,WEB -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "build": "npm --prefix client run build",
+    "build": "npm --prefix client install --include=dev --no-audit --no-fund && npm --prefix client run build",
     "test": "npm --prefix server test",
     "lint": "npm --prefix client run lint"
   },
