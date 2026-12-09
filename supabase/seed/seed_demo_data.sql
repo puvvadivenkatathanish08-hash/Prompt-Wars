@@ -1,0 +1,17 @@
+-- FindMate AI Demo Seed SQL Reference
+-- Note: Because public.users references auth.users(id), the recommended way to seed
+-- demo accounts + all 28 reports + AI analysis + initial matches into Supabase is:
+--
+--   npm --prefix server run seed
+--
+-- That script idempotently creates:
+--   - demo.owner@findmate.ai (user)
+--   - demo.finder@findmate.ai (user)
+--   - demo.admin@findmate.ai (admin)
+--   - 28 realistic demo reports across wallet, phone, keys, bag, id_card,
+--     earphones, water_bottle, book, laptop, umbrella, watch, glasses, and other
+--   - College Library Black Wallet pair with AI analysis, match record, and agent logs
+--
+-- If you already have an auth.users UUID, you can also mark any demo records directly:
+-- UPDATE public.lost_items SET is_demo = TRUE WHERE location_label ILIKE '%College Library%';
+-- UPDATE public.found_items SET is_demo = TRUE WHERE location_label ILIKE '%College Library%';

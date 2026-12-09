@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+server/data/
+
+# Environment files
+.env
+server/.env
+client/.env
+*.env.local
+
+# Builds & caches
+client/dist/
+client/.vite/
+coverage/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
