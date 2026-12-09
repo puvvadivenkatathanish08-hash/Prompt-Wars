@@ -91,7 +91,7 @@ async function ensureDemoUsers(supabaseAdmin) {
   return userIds;
 }
 
-export async function seed({ quiet = false } = {}) {
+export async function seed({ quiet = false, fastLocalSeed = false } = {}) {
   const { supabaseAdmin, isConfigured, mode } = getSupabaseClients();
   if (!isConfigured) {
     console.error('Database is not configured.');
@@ -103,8 +103,12 @@ export async function seed({ quiet = false } = {}) {
   const ownerId = userIds['demo.owner@findmate.ai'];
   const finderId = userIds['demo.finder@findmate.ai'];
 
-  const geminiService = createGeminiService({ supabaseAdmin });
-  const matchingService = createMatchingService({ supabaseAdmin });
+  const geminiService = fastLocalSeed
+    ? createGeminiService({ supabaseAdmin, geminiClient: null })
+    : createGeminiService({ supabaseAdmin });
+  const matchingService = fastLocalSeed
+    ? createMatchingService({ supabaseAdmin, geminiClient: null })
+    : createMatchingService({ supabaseAdmin });
   const notificationService = createNotificationService({ supabaseAdmin });
   const agentService = createAgentService({
     supabaseAdmin,
@@ -209,7 +213,7 @@ export async function ensureDemoSeededIfEmpty() {
     .from('lost_items')
     .select('id', { count: 'exact', head: true });
   if (!count) {
-    await seed({ quiet: false });
+    await seed({ quiet: Boolean(process.env.VERCEL), fastLocalSeed: Boolean(process.env.VERCEL) });
   }
 }
 

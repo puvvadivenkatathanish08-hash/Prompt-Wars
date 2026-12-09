@@ -1,12 +1,15 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { env } from './env.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '../../data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'findmate-data')
+  : path.resolve(__dirname, '../../data');
 const DB_PATH = path.join(DATA_DIR, 'findmate.db');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 
